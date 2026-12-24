@@ -26,6 +26,17 @@ Check the colours/pinout of your pump's signal cable in the Grundfos documentati
 but the pump itself is on 230 V – work only with the pump disconnected.
 Put the addresses of **your** DS18B20 probes into the YAML. Entity names are in Czech.
 
+### Photos
+![UPM3 pump with the signal cable](docs/pump-signal-cable.jpg)
+*Viessmann Vitodens boiler with a Grundfos UPM3 15-75. Left: 230 V power plug (don't touch). Right: the small black
+signal connector – the yellow wire is the added PWM feedback output going to the ESP (D6).*
+
+![Signal connector](docs/signal-connector.jpg)
+*The original signal cable from the boiler uses only brown (PWM in) and blue (signal GND); the feedback pin is free.*
+
+![Running history in Home Assistant](docs/ha-running-history.jpg)
+*"UPM3 čerpadlo běží" (pump running) history in Home Assistant – yellow = running.*
+
 ## More projects by ZetorX
 
 * [bosch-oven-dbus-esphome](https://github.com/HonzaZerak/bosch-oven-dbus-esphome) – Bosch Serie 8 oven without Home Connect – BSH D-Bus 2 decoded
