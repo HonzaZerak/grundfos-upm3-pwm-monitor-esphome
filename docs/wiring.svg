@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="380" viewBox="0 0 1100 380" font-family="DejaVu Sans, Arial">
+<rect width="1100" height="380" fill="#fff"/>
+<text x="550.0" y="38" text-anchor="middle" font-size="24" font-weight="bold">Grundfos UPM3 PWM feedback → NodeMCU</text>
+<rect x="60" y="80" width="320" height="178" rx="12" fill="#fff3e0" stroke="#37474f" stroke-width="2.5"/>
+<text x="220.0" y="110" text-anchor="middle" font-weight="bold" font-size="20">UPM3 signal connector</text>
+<text x="220.0" y="132" text-anchor="middle" font-size="13" fill="#555">boiler keeps pins 1 + 2</text>
+<circle cx="380" cy="160" r="6" fill="#263238"/>
+<text x="366" y="165" text-anchor="end" font-size="15">pin 1 – brown (PWM in)</text>
+<circle cx="380" cy="196" r="6" fill="#263238"/>
+<text x="366" y="201" text-anchor="end" font-size="15">pin 2 – blue (signal GND)</text>
+<circle cx="380" cy="232" r="6" fill="#263238"/>
+<text x="366" y="237" text-anchor="end" font-size="15">pin 3 – yellow (PWM feedback)</text>
+<rect x="760" y="80" width="280" height="178" rx="12" fill="#e3f2fd" stroke="#37474f" stroke-width="2.5"/>
+<text x="900.0" y="110" text-anchor="middle" font-weight="bold" font-size="20">NodeMCU (ESP8266)</text>
+<text x="900.0" y="132" text-anchor="middle" font-size="13" fill="#555">USB charger</text>
+<text x="774" y="165" text-anchor="start" font-size="15"></text>
+<circle cx="760" cy="196" r="6" fill="#263238"/>
+<text x="774" y="201" text-anchor="start" font-size="15">G</text>
+<circle cx="760" cy="232" r="6" fill="#263238"/>
+<text x="774" y="237" text-anchor="start" font-size="15">D6 (GPIO12)</text>
+<polyline points="380,232 570.0,232 570.0,232 760,232" fill="none" stroke="#f9a825" stroke-width="4"/>
+<text x="576.0" y="228.0" font-size="12" fill="#f9a825">added wire</text>
+<polyline points="380,196 570.0,196 570.0,196 760,196" fill="none" stroke="#1565c0" stroke-width="4"/>
+<text x="400" y="165" font-size="13" fill="#6d4c41">→ boiler (unchanged)</text>
+<text x="30" y="336" font-size="15" fill="#555">Open-collector output – the ESP internal pull-up gives the 3.3 V level. ~75 Hz when the pump runs.</text>
+<text x="30" y="360" font-size="15" fill="#c62828">The pump itself is on 230 V – work only with the boiler disconnected from mains.</text>
+</svg>

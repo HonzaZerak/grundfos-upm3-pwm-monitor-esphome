@@ -13,7 +13,6 @@ api:
 
 ota:
   - platform: esphome
-    password: !secret ota_password
 
 wifi:
   ssid: !secret wifi_ssid
@@ -53,7 +52,7 @@ sensor:
         input: true
         pullup: true
 
-    name: "UPM3 PWM frequency"
+    name: "PWM frequency"
     id: upm3_pwm_frequency
 
     unit_of_measurement: "Hz"
@@ -80,7 +79,7 @@ binary_sensor:
   # ----------------------------------------------------------
 
   - platform: template
-    name: "UPM3 pump running"
+    name: "Pump running"
     id: upm3_pump_running
     device_class: running
 
@@ -100,5 +99,5 @@ binary_sensor:
 button:
 
   - platform: restart
-    name: "UPM3 ESP restart"
+    name: "ESP restart"
   

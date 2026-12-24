@@ -6,8 +6,8 @@ shows whether the pump is running – without touching the pump's power or contr
 > ☕ **Like it? Support the project:** [ko-fi.com/honza26255](https://ko-fi.com/honza26255) ☕ – thank you!
 
 ## Features
-* "UPM3 PWM frekvence" – feedback frequency in Hz (~75 Hz when the pump runs)
-* "UPM3 pump running" – running binary sensor (frequency > 20 Hz, with debounce)
+* "PWM frequency" – feedback frequency in Hz (~75 Hz when the pump runs)
+* "Pump running" – running binary sensor (frequency > 20 Hz, with debounce)
 
 ![Entities in Home Assistant](docs/ha-entities.png)
 *What you get in Home Assistant – real entities and values from my installation.*
@@ -19,6 +19,8 @@ shows whether the pump is running – without touching the pump's power or contr
   (`pullup: true` in the YAML) provides the 3.3 V level.
 
 ## Wiring
+![Wiring schematic](docs/wiring.png)
+
 | UPM3 signal cable | ESP (NodeMCU) |
 |---|---|
 | pin 3 – yellow (PWM out) | D6 (GPIO12) |
@@ -37,7 +39,7 @@ signal connector – the yellow wire is the added PWM feedback output going to t
 *The original signal cable from the boiler uses only brown (PWM in) and blue (signal GND); the feedback pin is free.*
 
 ![Running history in Home Assistant](docs/ha-running-history.jpg)
-*"UPM3 pump running" history in Home Assistant (screenshot from my HA in Czech: Běží = running, Neběží = not running) – yellow = running.*
+*"Pump running" history in Home Assistant (screenshot from my HA in Czech: Běží = running, Neběží = not running) – yellow = running.*
 
 ## Code
 The complete ESPHome firmware is in **[`grundfos-upm3-monitor.yaml`](grundfos-upm3-monitor.yaml)**.
@@ -48,6 +50,35 @@ The complete ESPHome firmware is in **[`grundfos-upm3-monitor.yaml`](grundfos-up
    (only the ones the YAML uses – look for `!secret`).
 3. Adjust the pin if needed, then **Install** (first time over USB, later over Wi-Fi).
 4. Home Assistant discovers the device automatically (ESPHome integration).
+
+## Home Assistant examples
+Pump running time per day:
+```yaml
+sensor:
+  - platform: history_stats
+    name: "Pump running today"
+    entity_id: binary_sensor.grundfos_upm3_monitor_pump_running
+    state: "on"
+    type: time
+    start: "{{ today_at() }}"
+    end: "{{ now() }}"
+```
+Dashboard card:
+```yaml
+type: history-graph
+title: Circulation pump
+hours_to_show: 24
+entities:
+  - binary_sensor.grundfos_upm3_monitor_pump_running
+```
+
+## Troubleshooting
+* **Frequency always 0** – swap the signal wire to the other free pin; check that blue (signal GND) goes to G.
+* **Pump shown as running all the time** – adjust the 20 Hz threshold in the YAML.
+
+## ⚠️ Safety & disclaimer
+* The pump and the boiler are on **230 V** – disconnect the boiler from mains before touching any connector.
+* Only the low-voltage signal connector is used. **At your own risk.**
 
 ## More projects by ZetorX
 
