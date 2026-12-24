@@ -11,6 +11,9 @@ shows whether the pump is running – without touching the pump's power or contr
 * "UPM3 čerpadlo běží" – running binary sensor (frequency > 20 Hz, with debounce)
 * Optional: two DS18B20 probes (remove the `one_wire` and `dallas_temp` blocks if you don't need them)
 
+![Entities in Home Assistant](docs/ha-entities.png)
+*What you get in Home Assistant – real entities from my installation (entity names in Czech).*
+
 ## Wiring
 | UPM3 signal cable | ESP (NodeMCU) |
 |---|---|
@@ -35,7 +38,7 @@ Put the addresses of **your** DS18B20 probes into the YAML. Entity names are in 
 * [wattrouter-eco-usb-reader](https://github.com/HonzaZerak/wattrouter-eco-usb-reader) – WATTrouter ECO – USB read-only reader
 * [well-level-modbus-esphome](https://github.com/HonzaZerak/well-level-modbus-esphome) – Well water level & volume (RS485 Modbus)
 * [robot-vacuum-door-servo-esphome](https://github.com/HonzaZerak/robot-vacuum-door-servo-esphome) – Servo door for a robot vacuum house
-* [electricity-water-meter-esphome](https://github.com/HonzaZerak/electricity-water-meter-esphome) – Smart electricity meter (DLMS RS485) + water meter
+* [electricity-meter-dlms-esphome](https://github.com/HonzaZerak/electricity-meter-dlms-esphome) – Smart electricity meter EG.D (DLMS RS485, RJ-12)
 ## Author
 
 **ZetorX** – ☕ [ko-fi.com/honza26255](https://ko-fi.com/honza26255)
