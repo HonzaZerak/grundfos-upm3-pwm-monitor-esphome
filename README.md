@@ -37,6 +37,16 @@ signal connector – the yellow wire is the added PWM feedback output going to t
 ![Running history in Home Assistant](docs/ha-running-history.jpg)
 *"UPM3 čerpadlo běží" (pump running) history in Home Assistant – yellow = running.*
 
+## Code
+The complete ESPHome firmware is in **[`grundfos-upm3-monitor.yaml`](grundfos-upm3-monitor.yaml)**.
+
+1. In the ESPHome Device Builder (Home Assistant add-on) create a new device and replace its YAML with the content of `grundfos-upm3-monitor.yaml`
+   (or copy the file into your `esphome/` folder).
+2. Add these keys to your ESPHome `secrets.yaml`: `wifi_ssid`, `wifi_password`, `api_encryption_key`, `ap_password`
+   (only the ones the YAML uses – look for `!secret`).
+3. Adjust the pins / sensor addresses marked in the comments, then **Install** (first time over USB, later over Wi-Fi).
+4. Home Assistant discovers the device automatically (ESPHome integration).
+
 ## More projects by ZetorX
 
 * [bosch-oven-dbus-esphome](https://github.com/HonzaZerak/bosch-oven-dbus-esphome) – Bosch Serie 8 oven without Home Connect – BSH D-Bus 2 decoded
