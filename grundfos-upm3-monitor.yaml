@@ -55,7 +55,6 @@ sensor:
 
   - platform: dallas_temp
     one_wire_id: ow_bojler
-    address: 0x0000000000000000   # <-- your DS18B20 address (see ESPHome log)
     name: "ext.bojler teplota"
     id: ext_bojler_teplota
     update_interval: 5s
@@ -70,7 +69,6 @@ sensor:
 
   - platform: dallas_temp
     one_wire_id: ow_kotelna
-    address: 0x0000000000000000   # <-- your DS18B20 address (see ESPHome log)
     name: "Teplota kotelna"
     id: teplota_kotelna
     update_interval: 30s

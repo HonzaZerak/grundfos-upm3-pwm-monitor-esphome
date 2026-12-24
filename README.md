@@ -31,7 +31,7 @@ shows whether the pump is running – without touching the pump's power or contr
 
 Check the colours/pinout of your pump's signal cable in the Grundfos documentation. The signal cable is low voltage,
 but the pump itself is on 230 V – work only with the pump disconnected.
-Put the addresses of **your** DS18B20 probes into the YAML. Entity names are in Czech.
+Each DS18B20 has its own bus, so no address is needed – it works as is. Entity names are in Czech.
 
 ### Photos
 ![UPM3 pump with the signal cable](docs/pump-signal-cable.jpg)
