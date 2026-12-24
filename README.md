@@ -14,6 +14,13 @@ shows whether the pump is running – without touching the pump's power or contr
 ![Entities in Home Assistant](docs/ha-entities.png)
 *What you get in Home Assistant – real entities from my installation (entity names in Czech).*
 
+## Hardware used
+* **ESP8266 NodeMCU**, powered from a USB charger
+* One extra wire (yellow) into the free PWM-feedback pin of the pump's signal connector, connected **directly** to the
+  ESP – no optocoupler, no resistor. The UPM3 feedback output is open collector, the ESP's internal pull-up
+  (`pullup: true` in the YAML) provides the 3.3 V level.
+* Optional: DS18B20 probes + 4k7 pull-up
+
 ## Wiring
 | UPM3 signal cable | ESP (NodeMCU) |
 |---|---|
