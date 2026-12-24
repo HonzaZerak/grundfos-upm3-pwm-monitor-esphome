@@ -1,0 +1,151 @@
+esphome:
+  name: grundfos-upm3-monitor
+  friendly_name: Grundfos UPM3 monitor
+
+esp8266:
+  board: nodemcu
+
+logger:
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+  ap:
+    ssid: "UPM3-Fallback"
+    password: !secret ap_password
+
+captive_portal:
+
+web_server:
+  port: 80
+
+
+
+# ============================================================
+# ONE-WIRE
+# ============================================================
+
+one_wire:
+  - platform: gpio
+    pin: GPIO5
+    id: ow_bojler
+
+  - platform: gpio
+    pin: GPIO4
+    id: ow_kotelna
+
+
+# ============================================================
+# SENZORY
+# ============================================================
+
+sensor:
+  # ----------------------------------------------------------
+  # BOJLER - D1 / GPIO5
+  # ----------------------------------------------------------
+
+  - platform: dallas_temp
+    one_wire_id: ow_bojler
+    address: 0x0000000000000000   # <-- your DS18B20 address (see ESPHome log)
+    name: "ext.bojler teplota"
+    id: ext_bojler_teplota
+    update_interval: 5s
+    device_class: temperature
+    state_class: measurement
+    accuracy_decimals: 1
+
+
+  # ----------------------------------------------------------
+  # KOTELNA - D2 / GPIO4 (vlastní sběrnice – s bojlerem na D1 nečetlo), přidáno 28.10.2026
+  # ----------------------------------------------------------
+
+  - platform: dallas_temp
+    one_wire_id: ow_kotelna
+    address: 0x0000000000000000   # <-- your DS18B20 address (see ESPHome log)
+    name: "Teplota kotelna"
+    id: teplota_kotelna
+    update_interval: 30s
+    device_class: temperature
+    state_class: measurement
+    accuracy_decimals: 1
+
+
+  # ==========================================================
+  # GRUNDFOS UPM3 - PWM FEEDBACK
+  #
+  # PIN 3 UPM3 -> žlutý -> D6 / GPIO12
+  # PIN 2 UPM3 -> modrý  -> GND
+  #
+  # PWM feedback cca 75 Hz.
+  #
+  # pulse_counter interně počítá pulzy/min.
+  # Převod:
+  #
+  # pulses/min / 60 = Hz
+  # ==========================================================
+
+  - platform: pulse_counter
+    pin:
+      number: GPIO12
+      mode:
+        input: true
+        pullup: true
+
+    name: "UPM3 PWM frekvence"
+    id: upm3_pwm_frequency
+
+    unit_of_measurement: "Hz"
+    accuracy_decimals: 1
+
+    update_interval: 5s
+
+    filters:
+      - multiply: 0.0166666667
+
+
+
+# ============================================================
+# BINARY SENSORS
+# ============================================================
+
+binary_sensor:
+
+  # ----------------------------------------------------------
+  # GRUNDFOS UPM3 - ČERPADLO BĚŽÍ
+  #
+  # Pokud je detekován PWM signál > 20 Hz,
+  # považujeme čerpadlo za běžící.
+  # ----------------------------------------------------------
+
+  - platform: template
+    name: "UPM3 čerpadlo běží"
+    id: upm3_cerpadlo_bezi
+    device_class: running
+
+    lambda: |-
+      return id(upm3_pwm_frequency).state > 20.0;
+
+    filters:
+      - delayed_on: 2s
+      - delayed_off: 5s
+
+
+
+# ============================================================
+# RESTART NODEMCU
+# ============================================================
+
+button:
+
+  - platform: restart
+    name: "UPM3 ESP restart"
+  

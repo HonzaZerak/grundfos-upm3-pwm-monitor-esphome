@@ -1,0 +1,49 @@
+# Grundfos UPM3 circulation pump monitor via PWM feedback (ESPHome)
+
+Reads the **PWM feedback output of a Grundfos UPM3** (and similar UPM/UPML) circulation pump with an ESP8266 and
+shows whether the pump is running – without touching the pump's power or control. Optional **DS18B20** temperatures
+(e.g. hot water tank and boiler room) on two one-wire buses.
+
+> ☕ **Like it? Support the project:** [ko-fi.com/honza26255](https://ko-fi.com/honza26255) ☕ – thank you!
+
+## Features
+* "UPM3 PWM frekvence" – feedback frequency in Hz (~75 Hz when the pump runs)
+* "UPM3 čerpadlo běží" – running binary sensor (frequency > 20 Hz, with debounce)
+* Optional: two DS18B20 probes (remove the `one_wire` and `dallas_temp` blocks if you don't need them)
+
+## Wiring
+| UPM3 signal cable | ESP (NodeMCU) |
+|---|---|
+| pin 3 – yellow (PWM out) | D6 (GPIO12) |
+| pin 2 – blue (signal GND) | GND |
+| pin 1 – brown (PWM in) | not connected |
+| DS18B20 bus 1 / 2 (optional) | D1 (GPIO5) / D2 (GPIO4), 4k7 pull-up |
+
+Check the colours/pinout of your pump's signal cable in the Grundfos documentation. The signal cable is low voltage,
+but the pump itself is on 230 V – work only with the pump disconnected.
+Put the addresses of **your** DS18B20 probes into the YAML. Entity names are in Czech.
+
+## More projects by ZetorX
+
+* [bosch-oven-dbus-esphome](https://github.com/HonzaZerak/bosch-oven-dbus-esphome) – Bosch Serie 8 oven without Home Connect – BSH D-Bus 2 decoded
+* [samsung-washer-ww90ta-esphome](https://github.com/HonzaZerak/samsung-washer-ww90ta-esphome) – Samsung WW90TA washer – panel line sniffer
+* [aeg-dryer-macs-esphome](https://github.com/HonzaZerak/aeg-dryer-macs-esphome) – AEG/Electrolux heat-pump dryer – MACS bus
+* [acer-projector-rs232-esphome](https://github.com/HonzaZerak/acer-projector-rs232-esphome) – Acer projector – RS232 control & lamp hours
+* [opentherm-boiler-esphome](https://github.com/HonzaZerak/opentherm-boiler-esphome) – OpenTherm gas boiler control (DIYLESS shield)
+* [gas-meter-pulse-counter-esphome](https://github.com/HonzaZerak/gas-meter-pulse-counter-esphome) – Gas meter pulse counter, reading stored in flash
+* [tigo-rs485-sniffer-esphome](https://github.com/HonzaZerak/tigo-rs485-sniffer-esphome) – Tigo CCA/TAP RS485 sniffer + TCP bridge
+* [wattrouter-eco-usb-reader](https://github.com/HonzaZerak/wattrouter-eco-usb-reader) – WATTrouter ECO – USB read-only reader
+* [well-level-modbus-esphome](https://github.com/HonzaZerak/well-level-modbus-esphome) – Well water level & volume (RS485 Modbus)
+* [robot-vacuum-door-servo-esphome](https://github.com/HonzaZerak/robot-vacuum-door-servo-esphome) – Servo door for a robot vacuum house
+* [electricity-water-meter-esphome](https://github.com/HonzaZerak/electricity-water-meter-esphome) – Smart electricity meter (DLMS RS485) + water meter
+## Author
+
+**ZetorX** – ☕ [ko-fi.com/honza26255](https://ko-fi.com/honza26255)
+
+## License
+
+MIT – see [LICENSE](LICENSE).
+
+---
+### 🇨🇿 Česky
+Sledování oběhového čerpadla Grundfos UPM3 přes PWM zpětnou vazbu (běží / neběží, frekvence) + volitelně teploty DS18B20.
