@@ -30,52 +30,7 @@ web_server:
 
 
 
-# ============================================================
-# ONE-WIRE
-# ============================================================
-
-one_wire:
-  - platform: gpio
-    pin: GPIO5
-    id: ow_bojler
-
-  - platform: gpio
-    pin: GPIO4
-    id: ow_kotelna
-
-
-# ============================================================
-# SENZORY
-# ============================================================
-
 sensor:
-  # ----------------------------------------------------------
-  # BOJLER - D1 / GPIO5
-  # ----------------------------------------------------------
-
-  - platform: dallas_temp
-    one_wire_id: ow_bojler
-    name: "ext.bojler teplota"
-    id: ext_bojler_teplota
-    update_interval: 5s
-    device_class: temperature
-    state_class: measurement
-    accuracy_decimals: 1
-
-
-  # ----------------------------------------------------------
-  # KOTELNA - D2 / GPIO4 (vlastní sběrnice – s bojlerem na D1 nečetlo), přidáno 28.10.2026
-  # ----------------------------------------------------------
-
-  - platform: dallas_temp
-    one_wire_id: ow_kotelna
-    name: "Teplota kotelna"
-    id: teplota_kotelna
-    update_interval: 30s
-    device_class: temperature
-    state_class: measurement
-    accuracy_decimals: 1
-
 
   # ==========================================================
   # GRUNDFOS UPM3 - PWM FEEDBACK
