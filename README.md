@@ -1,4 +1,4 @@
-# Grundfos UPM3 circulation pump monitor via PWM feedback (ESPHome)
+# Grundfos UPM3 circulation pump → Home Assistant via PWM feedback (ESPHome)
 
 Reads the **PWM feedback output of a Grundfos UPM3** (and similar UPM/UPML) circulation pump with an ESP8266 and
 shows whether the pump is running – without touching the pump's power or control.
