@@ -7,10 +7,10 @@ shows whether the pump is running – without touching the pump's power or contr
 
 ## Features
 * "UPM3 PWM frekvence" – feedback frequency in Hz (~75 Hz when the pump runs)
-* "UPM3 čerpadlo běží" – running binary sensor (frequency > 20 Hz, with debounce)
+* "UPM3 pump running" – running binary sensor (frequency > 20 Hz, with debounce)
 
 ![Entities in Home Assistant](docs/ha-entities.png)
-*What you get in Home Assistant – real entities from my installation (entity names in Czech).*
+*What you get in Home Assistant – real entities and values from my installation.*
 
 ## Hardware used
 * **ESP8266 NodeMCU**, powered from a USB charger
@@ -27,7 +27,6 @@ shows whether the pump is running – without touching the pump's power or contr
 
 Check the colours/pinout of your pump's signal cable in the Grundfos documentation. The signal cable is low voltage,
 but the pump itself is on 230 V – work only with the pump disconnected.
-Entity names are in Czech.
 
 ### Photos
 ![UPM3 pump with the signal cable](docs/pump-signal-cable.jpg)
@@ -38,7 +37,7 @@ signal connector – the yellow wire is the added PWM feedback output going to t
 *The original signal cable from the boiler uses only brown (PWM in) and blue (signal GND); the feedback pin is free.*
 
 ![Running history in Home Assistant](docs/ha-running-history.jpg)
-*"UPM3 čerpadlo běží" (pump running) history in Home Assistant – yellow = running.*
+*"UPM3 pump running" history in Home Assistant (screenshot from my HA in Czech: Běží = running, Neběží = not running) – yellow = running.*
 
 ## Code
 The complete ESPHome firmware is in **[`grundfos-upm3-monitor.yaml`](grundfos-upm3-monitor.yaml)**.
@@ -68,7 +67,3 @@ The complete ESPHome firmware is in **[`grundfos-upm3-monitor.yaml`](grundfos-up
 ## License
 
 MIT – see [LICENSE](LICENSE).
-
----
-### 🇨🇿 Česky
-Sledování oběhového čerpadla Grundfos UPM3 přes PWM zpětnou vazbu (běží / neběží, frekvence).

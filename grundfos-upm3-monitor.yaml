@@ -35,13 +35,13 @@ sensor:
   # ==========================================================
   # GRUNDFOS UPM3 - PWM FEEDBACK
   #
-  # PIN 3 UPM3 -> žlutý -> D6 / GPIO12
-  # PIN 2 UPM3 -> modrý  -> GND
+  # PIN 3 UPM3 -> yellow -> D6 / GPIO12
+  # PIN 2 UPM3 -> blue   -> GND
   #
-  # PWM feedback cca 75 Hz.
+  # PWM feedback approx. 75 Hz.
   #
-  # pulse_counter interně počítá pulzy/min.
-  # Převod:
+  # pulse_counter counts pulses per minute.
+  # Conversion:
   #
   # pulses/min / 60 = Hz
   # ==========================================================
@@ -53,7 +53,7 @@ sensor:
         input: true
         pullup: true
 
-    name: "UPM3 PWM frekvence"
+    name: "UPM3 PWM frequency"
     id: upm3_pwm_frequency
 
     unit_of_measurement: "Hz"
@@ -73,15 +73,15 @@ sensor:
 binary_sensor:
 
   # ----------------------------------------------------------
-  # GRUNDFOS UPM3 - ČERPADLO BĚŽÍ
+  # GRUNDFOS UPM3 - PUMP RUNNING
   #
-  # Pokud je detekován PWM signál > 20 Hz,
-  # považujeme čerpadlo za běžící.
+  # If a PWM signal > 20 Hz is detected,
+  # the pump is considered running.
   # ----------------------------------------------------------
 
   - platform: template
-    name: "UPM3 čerpadlo běží"
-    id: upm3_cerpadlo_bezi
+    name: "UPM3 pump running"
+    id: upm3_pump_running
     device_class: running
 
     lambda: |-
